@@ -1,0 +1,334 @@
+[建造菜单滚动修复] 补丁安装失败，保留原始菜单：System.Reflection.TargetInvocationException: Exception has been thrown by the target of an invocation.
+ ---> System.InvalidOperationException: 建造子菜单入口结构不匹配。
+[Ref BF8302CA]
+   at ArchitectScroll.SubmenuScrolling.ScopeCategory(IEnumerable`1 instructions) in ArchitectScroll.dll:token 0x6000032+0x5f
+   at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result) in System.Private.CoreLib.dll:token 0x60007a2+0x0
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args) in System.Private.CoreLib.dll:token 0x600855f+0x0
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr) in System.Private.CoreLib.dll:token 0x6008565+0x7e
+   --- End of inner exception stack trace ---
+[Ref B48D7098]
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr) in System.Private.CoreLib.dll:token 0x6008565+0xb3
+   at System.Reflection.RuntimeMethodInfo.Invoke(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture) in System.Private.CoreLib.dll:token 0x6008776+0x6b
+   at HarmonyLib.CodeTranspiler.<>c__DisplayClass11_0.<GetResult>b__0(MethodInfo transpiler) in 0Harmony:token 0x60000d3+0x0
+   at HarmonyLib.CodeTranspiler.GetResult(ILGenerator generator, MethodBase method) in 0Harmony:token 0x60000c6+0x4c
+   at HarmonyLib.MethodBodyReader.FinalizeILCodes(List`1 transpilers, Boolean stripLastReturn, Boolean& hasReturnCode, Boolean& methodEndsInDeadCode, List`1 endLabels) in 0Harmony:token 0x6000249+0x12b
+   at HarmonyLib.MethodCreator.EmitOriginalBody(Boolean& hasReturnCode, Boolean& methodEndsInDeadCode) in 0Harmony:token 0x6000266+0x65
+   at HarmonyLib.MethodCreator.CreateReplacement() in 0Harmony:token 0x6000265+0x7e7
+   at HarmonyLib.PatchFunctions.UpdateWrapper(MethodBase original, PatchInfo patchInfo) in 0Harmony:token 0x6000355+0x1d3
+   at HarmonyLib.PatchProcessor.Patch() in 0Harmony:token 0x6000641+0x227
+   at ArchitectScroll.Patches.Install() in ArchitectScroll.dll:token 0x600000e+0x88
+   at ArchitectScroll.ArchitectScrollMod..ctor(ModContentPack content) in ArchitectScroll.dll:token 0x6000003+0x12
+    - PREFIX aruclya.rimworldloadingoptimizer: HarmonyLib.CodeTranspiler.GetResult <- Void RimWorldLoadingOptimizer.HarmonyIdentityMap:TranspilePre()
+    - FINALIZER aruclya.rimworldloadingoptimizer: HarmonyLib.CodeTranspiler.GetResult <- Void RimWorldLoadingOptimizer.HarmonyIdentityMap:TranspileFin()
+    - PREFIX aruclya.rimworldloadingoptimizer: HarmonyLib.MethodCreator.CreateReplacement <- Void RimWorldLoadingOptimizer.HarmonyIdentityMap:CollectPre()
+    - FINALIZER aruclya.rimworldloadingoptimizer: HarmonyLib.MethodCreator.CreateReplacement <- Void RimWorldLoadingOptimizer.HarmonyIdentityMap:CollectFin()
+    - PREFIX wowgag.guiperformancepatch.inhmerge: HarmonyLib.PatchFunctions.UpdateWrapper <- Void GUIPerformancePatch.GppInheritedPatchMerge17:PreUpdate(MethodBase& original)
+    - PREFIX wowgag.guiperformancepatch.rofreeze17: HarmonyLib.PatchFunctions.UpdateWrapper <- Void GUIPerformancePatch.GppRoFreeze17:PreUpdate(MethodBase original, PatchInfo patchInfo)
+    - PREFIX wowgag.guiperformancepatch.harmonybuild: HarmonyLib.PatchFunctions.UpdateWrapper <- Void GUIPerformancePatch.GppHarmonyBuild17:Pre(MethodBase original)
+    - PREFIX wowgag.guiperformancepatch.loadjit17: HarmonyLib.PatchFunctions.UpdateWrapper <- Boolean GUIPerformancePatch.GppLoadJit17:PreUpdate(MethodBase original, PatchInfo patchInfo, MethodInfo& __result)
+    - PREFIX aruclya.rimworldloadingoptimizer: HarmonyLib.PatchFunctions.UpdateWrapper <- Void RimWorldLoadingOptimizer.HarmonyIdentityMap:WrapperPre()
+    - FINALIZER wowgag.guiperformancepatch.harmonybuild: HarmonyLib.PatchFunctions.UpdateWrapper <- Void GUIPerformancePatch.GppHarmonyBuild17:Fin(Exception __exception)
+    - FINALIZER aruclya.rimworldloadingoptimizer: HarmonyLib.PatchFunctions.UpdateWrapper <- Void RimWorldLoadingOptimizer.HarmonyIdentityMap:WrapperFin()
+    - PREFIX wowgag.guiperformancepatch.attach17: HarmonyLib.PatchProcessor.Patch <- Boolean GUIPerformancePatch.GppAttach17:PrePatch(PatchProcessor __instance, MethodInfo& __result, Boolean& __state)
+    - POSTFIX wowgag.guiperformancepatch.attach17: HarmonyLib.PatchProcessor.Patch <- Void GUIPerformancePatch.GppAttach17:PostPatch(PatchProcessor __instance, Boolean __state)
+    - FINALIZER wowgag.guiperformancepatch.attach17: HarmonyLib.PatchProcessor.Patch <- Void GUIPerformancePatch.GppAttach17:FinPatch(PatchProcessor __instance, Exception __exception, Boolean __state)
+    at Verse.Log.Error(String text) [0x46]
+    at ArchitectScroll.ArchitectScrollMod..ctor(ModContentPack content) [0x12]
+    at System.RuntimeMethodHandle.InvokeMethod(ObjectHandleOnStack target, Void** arguments, ObjectHandleOnStack sig, BOOL isConstructor, ObjectHandleOnStack result) [0x0]
+    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr) [0x7E]
+    at System.Reflection.RuntimeConstructorInfo.Invoke(BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture) [0x5A]
+    at System.RuntimeType.CreateInstanceImpl(BindingFlags bindingAttr, Binder binder, Object[] args, CultureInfo culture) [0x0]
+    at System.Activator.CreateInstance(Type type, Object[] args) [0x0]
+    at Verse.LoadedModManager.CreateModClasses() [0x85]
+    at Verse.LoadedModManager.LoadAllActiveMods(Boolean hotReload) [0x8B]
+    at Verse.PlayDataLoader.DoPlayLoad() [0x2B]
+    at Verse.PlayDataLoader.LoadAllPlayData(Boolean recovering) [0x1C]
+    at Verse.Root+<>c.<Start>b__10_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+
+
+
+----------------------------------------
+
+[Rimsenal Factions (Continued) - Start of stack trace]
+Verse.PatchOperationAdd(xpath="Defs/ThingDef[defName="GD_BSLauncher"]"): Failed to find a node with the given xpath
+Verse.PatchOperationConditional(xpath=Defs/ThingDef[defName="GD_BSLauncher"]/weaponTags): Error in <nomatch>
+[End of stack trace]
+Source file: F:\SteamLibrary\steamapps\workshop\content\294100\3530301107\Patches\ThingDefs_Misc\Tags_Greydale.xml
+
+    at Verse.Log.Error(String text) [0x46]
+    at XmlExtensions.ErrorManager.PrintErrors(String source, ModContentPack mod) [0x6A]
+    at Verse.PatchOperation.Apply(XmlDocument xml) [0xFC]
+    at Verse.LoadedModManager.ApplyPatches(XmlDocument xmlDoc, Dictionary`2 assetlookup) [0x9F]
+    at Verse.LoadedModManager.LoadAllActiveMods(Boolean hotReload) [0x119]
+    at Verse.PlayDataLoader.DoPlayLoad() [0x2B]
+    at Verse.PlayDataLoader.LoadAllPlayData(Boolean recovering) [0x1C]
+    at Verse.Root+<>c.<Start>b__10_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+
+------------------------------------
+
+[Rimsenal Factions (Continued) - Start of stack trace]
+Verse.PatchOperationAdd(xpath="Defs/ThingDef[defName="GD_INGrenadeLauncher"]"): Failed to find a node with the given xpath
+Verse.PatchOperationConditional(xpath=Defs/ThingDef[defName="GD_INGrenadeLauncher"]/weaponTags): Error in <nomatch>
+[End of stack trace]
+Source file: F:\SteamLibrary\steamapps\workshop\content\294100\3530301107\Patches\ThingDefs_Misc\Tags_Greydale.xml
+
+    at Verse.Log.Error(String text) [0x46]
+    at XmlExtensions.ErrorManager.PrintErrors(String source, ModContentPack mod) [0x6A]
+    at Verse.PatchOperation.Apply(XmlDocument xml) [0xFC]
+    at Verse.LoadedModManager.ApplyPatches(XmlDocument xmlDoc, Dictionary`2 assetlookup) [0x9F]
+    at Verse.LoadedModManager.LoadAllActiveMods(Boolean hotReload) [0x119]
+    at Verse.PlayDataLoader.DoPlayLoad() [0x2B]
+    at Verse.PlayDataLoader.LoadAllPlayData(Boolean recovering) [0x1C]
+    at Verse.Root+<>c.<Start>b__10_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+
+
+--------------------------------
+
+[Rimsenal Factions (Continued)] Patch operation Verse.PatchOperationConditional(Defs/ThingDef[defName="GD_BSLauncher"]/weaponTags) failed
+file: F:\SteamLibrary\steamapps\workshop\content\294100\3530301107\Patches\ThingDefs_Misc\Tags_Greydale.xml
+    at Verse.Log.Error(String text) [0x46]
+    at Verse.PatchOperation.Complete(String modIdentifier) [0x34]
+    at Verse.LoadedModManager.ClearCachedPatches() [0x54]
+    at Verse.LoadedModManager.LoadAllActiveMods(Boolean hotReload) [0x14C]
+    at Verse.PlayDataLoader.DoPlayLoad() [0x2B]
+    at Verse.PlayDataLoader.LoadAllPlayData(Boolean recovering) [0x1C]
+    at Verse.Root+<>c.<Start>b__10_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+
+
+----------------------------------
+
+[Rimsenal Factions (Continued)] Patch operation Verse.PatchOperationConditional(Defs/ThingDef[defName="GD_INGrenadeLauncher"]/weaponTags) failed
+file: F:\SteamLibrary\steamapps\workshop\content\294100\3530301107\Patches\ThingDefs_Misc\Tags_Greydale.xml
+    at Verse.Log.Error(String text) [0x46]
+    at Verse.PatchOperation.Complete(String modIdentifier) [0x34]
+    at Verse.LoadedModManager.ClearCachedPatches() [0x54]
+    at Verse.LoadedModManager.LoadAllActiveMods(Boolean hotReload) [0x14C]
+    at Verse.PlayDataLoader.DoPlayLoad() [0x2B]
+    at Verse.PlayDataLoader.LoadAllPlayData(Boolean recovering) [0x1C]
+    at Verse.Root+<>c.<Start>b__10_1() [0x0]
+    at Verse.LongEventHandler.RunEventFromAnotherThread(Action action) [0x8]
+    at Verse.LongEventHandler+<>c.<UpdateCurrentAsynchronousEvent>b__28_0() [0x0]
+    at System.Threading.Thread+StartHelper.Callback(Object state) [0x0]
+    at System.Threading.ExecutionContext.RunInternal(ExecutionContext executionContext, ContextCallback callback, Object state) [0x40]
+
+
+----------------------------------------------------
+
+Type title is not a Def type or could not be found, in file 2026-11.xml. Context: <title>November 2026 update</title>
+    at Verse.Log.Error(String text) [0x46]
+    at Verse.Log.ErrorOnce(String text, Int32 key) [0x28]
+    at Verse.DirectXmlLoader.DefFromNode(XmlNode node, LoadableXmlAsset loadingAsset) [0x151]
+    at HugsLib.News.UpdateFeatureDefLoader.ResolveUpdateFeatureDefsFromNodes(IEnumerable`1 nodes) [0x87]
+    at HugsLib.News.UpdateFeatureDefLoader.ResolveAndInjectUpdateFeatureDefs(IEnumerable`1 loadedNodes) [0x5]
+    at HugsLib.News.UpdateFeatureManager+<>c__DisplayClass13_0.<OnEarlyInitialize>g__ResolveAndInjectNewsDefs|0() [0x3B]
+    at ilyvion.LoadingProgress.CallingAssembly.Run(Action action) [0x1B] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/CallingAssembly.cs:49
+    at ilyvion.LoadingProgress.LongEventHandler_ExecuteToExecuteWhenFinished_Patches.RunDeferredAction(Action action, String label, Boolean timed, Func`2 findOwner, String categoryKey) [0x56] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/LongEventHandler_ExecuteToExecuteWhenFinished_Patches.cs:492
+    at ilyvion.LoadingProgress.LongEventHandler_ExecuteToExecuteWhenFinished_Patches+<ExecuteToExecuteWhenFinished>d__5.MoveNext() [0x595] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/LongEventHandler_ExecuteToExecuteWhenFinished_Patches.cs:374
+    at Verse.LongEventHandler.UpdateCurrentEnumeratorEvent() [0x12]
+    at Verse.LongEventHandler.LongEventsUpdate(Boolean& sceneChanged) [0x21]
+    at Verse.Root.Update() [0x39]
+    at Verse.Root_Entry.Update() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Entry.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at Waylith.UnityCompat.UnityWorld.Update(UnityFrame& frame) [0x34]
+    at Waylith.UnityCompat.UnityRuntime.Update(Single deltaTime, Single elapsedTime) [0x19]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass22_0.<Initialize>b__5() [0x65]
+    at Waylith.EngineApplication.RunFrame() [0x5F6]
+    at RimWorldWaylith.Program.Main(String[] args) [0x237]
+
+
+------------------------------------------------------------
+
+Type text is not a Def type or could not be found, in file 2026-11.xml. Context: <text>Hate to interrupt, so I'll be short. Added ruins wealth limits with optional scaling by colony wealth, tech level caps (strict and soft), pristine ruins frequency fixed (and greatly reduced), but now you can find new ruins using comms console or research table. Settings reworked, added presets for different play styles and tech levels. Rebalanced planetary location types and added a few more (villages, castles, workshops, shipwrecks).</text>
+    at Verse.Log.Error(String text) [0x46]
+    at Verse.Log.ErrorOnce(String text, Int32 key) [0x28]
+    at Verse.DirectXmlLoader.DefFromNode(XmlNode node, LoadableXmlAsset loadingAsset) [0x151]
+    at HugsLib.News.UpdateFeatureDefLoader.ResolveUpdateFeatureDefsFromNodes(IEnumerable`1 nodes) [0x87]
+    at HugsLib.News.UpdateFeatureDefLoader.ResolveAndInjectUpdateFeatureDefs(IEnumerable`1 loadedNodes) [0x5]
+    at HugsLib.News.UpdateFeatureManager+<>c__DisplayClass13_0.<OnEarlyInitialize>g__ResolveAndInjectNewsDefs|0() [0x3B]
+    at ilyvion.LoadingProgress.CallingAssembly.Run(Action action) [0x1B] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/CallingAssembly.cs:49
+    at ilyvion.LoadingProgress.LongEventHandler_ExecuteToExecuteWhenFinished_Patches.RunDeferredAction(Action action, String label, Boolean timed, Func`2 findOwner, String categoryKey) [0x56] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/LongEventHandler_ExecuteToExecuteWhenFinished_Patches.cs:492
+    at ilyvion.LoadingProgress.LongEventHandler_ExecuteToExecuteWhenFinished_Patches+<ExecuteToExecuteWhenFinished>d__5.MoveNext() [0x595] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/LongEventHandler_ExecuteToExecuteWhenFinished_Patches.cs:374
+    at Verse.LongEventHandler.UpdateCurrentEnumeratorEvent() [0x12]
+    at Verse.LongEventHandler.LongEventsUpdate(Boolean& sceneChanged) [0x21]
+    at Verse.Root.Update() [0x39]
+    at Verse.Root_Entry.Update() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Entry.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at Waylith.UnityCompat.UnityWorld.Update(UnityFrame& frame) [0x34]
+    at Waylith.UnityCompat.UnityRuntime.Update(Single deltaTime, Single elapsedTime) [0x19]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass22_0.<Initialize>b__5() [0x65]
+    at Waylith.EngineApplication.RunFrame() [0x5F6]
+    at RimWorldWaylith.Program.Main(String[] args) [0x237]
+
+
+----------------------------------------------------
+
+Type important is not a Def type or could not be found, in file 2026-11.xml. Context: <important>true</important>
+    at Verse.Log.Error(String text) [0x46]
+    at Verse.Log.ErrorOnce(String text, Int32 key) [0x28]
+    at Verse.DirectXmlLoader.DefFromNode(XmlNode node, LoadableXmlAsset loadingAsset) [0x151]
+    at HugsLib.News.UpdateFeatureDefLoader.ResolveUpdateFeatureDefsFromNodes(IEnumerable`1 nodes) [0x87]
+    at HugsLib.News.UpdateFeatureDefLoader.ResolveAndInjectUpdateFeatureDefs(IEnumerable`1 loadedNodes) [0x5]
+    at HugsLib.News.UpdateFeatureManager+<>c__DisplayClass13_0.<OnEarlyInitialize>g__ResolveAndInjectNewsDefs|0() [0x3B]
+    at ilyvion.LoadingProgress.CallingAssembly.Run(Action action) [0x1B] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/CallingAssembly.cs:49
+    at ilyvion.LoadingProgress.LongEventHandler_ExecuteToExecuteWhenFinished_Patches.RunDeferredAction(Action action, String label, Boolean timed, Func`2 findOwner, String categoryKey) [0x56] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/LongEventHandler_ExecuteToExecuteWhenFinished_Patches.cs:492
+    at ilyvion.LoadingProgress.LongEventHandler_ExecuteToExecuteWhenFinished_Patches+<ExecuteToExecuteWhenFinished>d__5.MoveNext() [0x595] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/LongEventHandler_ExecuteToExecuteWhenFinished_Patches.cs:374
+    at Verse.LongEventHandler.UpdateCurrentEnumeratorEvent() [0x12]
+    at Verse.LongEventHandler.LongEventsUpdate(Boolean& sceneChanged) [0x21]
+    at Verse.Root.Update() [0x39]
+    at Verse.Root_Entry.Update() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Entry.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at Waylith.UnityCompat.UnityWorld.Update(UnityFrame& frame) [0x34]
+    at Waylith.UnityCompat.UnityRuntime.Update(Single deltaTime, Single elapsedTime) [0x19]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass22_0.<Initialize>b__5() [0x65]
+    at Waylith.EngineApplication.RunFrame() [0x5F6]
+    at RimWorldWaylith.Program.Main(String[] args) [0x237]
+
+------------------------------------------
+
+[Loading Progress] Could not execute post-long-event action AlienRace.ThingDef_AlienRace.ResolveReferences from 'Humanoid Alien Races' (erdelf.HumanoidAlienRaces), working on content from 'Kalia Race' (FoxBots.Kalia.Race). Loading Progress only runs this action on the game's behalf, so this is most likely not a problem with Loading Progress itself.
+System.ArgumentException: An item with the same key has already been added. Key: 12768
+[Ref DCEF9646]
+   at System.Collections.Generic.Dictionary`2.Add(TKey key, TValue value) in System.Private.CoreLib.dll:token 0x600a359+0x0
+   at AlienRace.ThingDef_AlienRace.<ResolveReferences>b__1_1() in C:\Program Files (x86)\Steam\steamapps\common\RimWorld\Mods\AlienRaces\Source\AlienRace\AlienRace\ThingDef_AlienRace.cs:line 283
+   at ilyvion.LoadingProgress.CallingAssembly.Run(Action action) in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/CallingAssembly.cs:line 49
+   at ilyvion.LoadingProgress.LongEventHandler_ExecuteToExecuteWhenFinished_Patches.RunDeferredAction(Action action, String label, Boolean timed, Func`2 findOwner, String categoryKey) in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/LongEventHandler_ExecuteToExecuteWhenFinished_Patches.cs:line 492
+    at Verse.Log.Error(String text) [0x46]
+    at ilyvion.LoadingProgress.LoadingProgressMod.Error(String msg) [0x0] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/LoadingProgressMod.cs:111
+    at ilyvion.LoadingProgress.LoadingProgressMod.Exception(String msg, Exception e) [0x1D] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/LoadingProgressMod.cs:117
+    at ilyvion.LoadingProgress.DeferredActionFailure.Report(Action action, Exception exception, Func`2 describe) [0x23] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/DeferredActionFailure.cs:32
+    at ilyvion.LoadingProgress.DeferredActionFailure.Report(Action action, Exception exception) [0x17] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/DeferredActionFailure.cs:14
+    at ilyvion.LoadingProgress.LongEventHandler_ExecuteToExecuteWhenFinished_Patches.RunDeferredAction(Action action, String label, Boolean timed, Func`2 findOwner, String categoryKey) [0x56] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/LongEventHandler_ExecuteToExecuteWhenFinished_Patches.cs:492
+    at ilyvion.LoadingProgress.LongEventHandler_ExecuteToExecuteWhenFinished_Patches+<ExecuteToExecuteWhenFinished>d__5.MoveNext() [0x595] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/LongEventHandler_ExecuteToExecuteWhenFinished_Patches.cs:374
+    at Verse.LongEventHandler.UpdateCurrentEnumeratorEvent() [0x12]
+    at Verse.LongEventHandler.LongEventsUpdate(Boolean& sceneChanged) [0x21]
+    at Verse.Root.Update() [0x39]
+    at Verse.Root_Entry.Update() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Entry.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at Waylith.UnityCompat.UnityWorld.Update(UnityFrame& frame) [0x34]
+    at Waylith.UnityCompat.UnityRuntime.Update(Single deltaTime, Single elapsedTime) [0x19]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass22_0.<Initialize>b__5() [0x65]
+    at Waylith.EngineApplication.RunFrame() [0x5F6]
+    at RimWorldWaylith.Program.Main(String[] args) [0x237]
+
+
+----------------------------------------------
+
+[AncientSpecies] Something went wrong during applying Harmony patch class AncientSpecies.Manaria.Biotech.Patch_LifeCocoonGlowCached in AncientSpecies_Manaria_Biotech. Exception: HarmonyLib.HarmonyException: Cannot select Method Verse.GenDraw::DrawMeshNowOrLater(UnityEngine.Mesh, UnityEngine.Vector3, UnityEngine.Quaternion, UnityEngine.Material, System.Boolean), positions [], in Verse.PawnRenderer::RenderPawnAt(UnityEngine.Vector3, System.Nullable`1<Verse.Rot4>, System.Boolean) after ordinary transpilers for choco.combatmotion.cachedbody:CombatMotion.InnerDraws::BodyDraw(UnityEngine.Mesh, UnityEngine.Vector3, UnityEngine.Quaternion, UnityEngine.Material, System.Boolean, Verse.PawnRenderer, System.Boolean). Found 0 matching operations. The inner target has no matching operation after transpilers.
+ ---> System.ArgumentException: The inner target has no matching operation after transpilers.
+[Ref 4CB46F13]
+   at HarmonyLib.Infix.ResolvePositions(Int32 count, Int32[] positions) in 0Harmony:token 0x60001bf+0x1b
+   at HarmonyLib.Infix.<>c__DisplayClass7_0.<Rewrite>g__Collect|3(List`1 fixes, HarmonyPatchType role) in 0Harmony:token 0x60001e6+0x22c
+   --- End of inner exception stack trace ---
+[Ref 8B3BA927]
+   at HarmonyLib.PatchClassProcessor.ReportException(Exception exception, MethodBase original) in 0Harmony:token 0x60005d2+0x134
+   at HarmonyLib.PatchClassProcessor.Patch() in 0Harmony:token 0x60005c9+0xcd
+   at AncientSpecies.AS_HarmonyIsolation.PatchTypes(Harmony harmony, IEnumerable`1 types) in AncientSpecies.dll:token 0x6000999+0x37
+    - PREFIX wowgag.guiperformancepatch.foreignbatch: HarmonyLib.PatchClassProcessor.Patch <- Void GUIPerformancePatch.GppProviderBatch17:PreClass(Object __instance)
+    - FINALIZER wowgag.guiperformancepatch.foreignbatch: HarmonyLib.PatchClassProcessor.Patch <- Void GUIPerformancePatch.GppProviderBatch17:FinClass(Object __instance)
+    at Verse.Log.Error(String text) [0x46]
+    at AncientSpecies.AS_Log.Error(String reason, Exception ex) [0x8]
+    at AncientSpecies.AS_HarmonyIsolation.ReportFailures(Result result, String label) [0x3C]
+    at AncientSpecies.AS_HarmonyIsolation.PatchAllIsolated(Harmony harmony, Assembly assembly, String label) [0x9E]
+    at AncientSpecies.Manaria.Biotech.HarmonyPatches.AS_ManariaBiotech_HarmonyInit..cctor() [0x3E]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(QCallTypeHandle type) [0x0]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(QCallTypeHandle type) [0x0]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(RuntimeTypeHandle type) [0x55]
+    at ilyvion.LoadingProgress.StaticConstructorOnStartupUtilityReplacement+<CallAllAndRest>d__2.MoveNext() [0x108] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/StaticConstructorOnStartupUtilityReplacement.cs:54
+    at Verse.LongEventHandler.UpdateCurrentEnumeratorEvent() [0x12]
+    at Verse.LongEventHandler.LongEventsUpdate(Boolean& sceneChanged) [0x21]
+    at Verse.Root.Update() [0x39]
+    at Verse.Root_Entry.Update() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Entry.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at Waylith.UnityCompat.UnityWorld.Update(UnityFrame& frame) [0x34]
+    at Waylith.UnityCompat.UnityRuntime.Update(Single deltaTime, Single elapsedTime) [0x19]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass22_0.<Initialize>b__5() [0x65]
+    at Waylith.EngineApplication.RunFrame() [0x5F6]
+    at RimWorldWaylith.Program.Main(String[] args) [0x237]
+
+
+------------------------------------------
+[RavenRace] 已停用无效化学品成瘾配置：ChemicalDef=HY_Salt，addictionHediff=HYNullAddiction，hediffClass=Verse.Hediff，来源模组=Haeyang Race。addictionHediff 必须创建 Hediff_Addiction 的子类实例。
+    at Verse.Log.Error(String text) [0x46]
+    at RavenRace.Core.Harmony.RavenChemicalAddictionDefValidator.DisableInvalidAddictions() [0xAD]
+    at RavenRace.Core.Harmony.RavenChemicalAddictionDefValidator..cctor() [0x0]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(QCallTypeHandle type) [0x0]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(QCallTypeHandle type) [0x0]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(RuntimeTypeHandle type) [0x55]
+    at ilyvion.LoadingProgress.StaticConstructorOnStartupUtilityReplacement+<CallAllAndRest>d__2.MoveNext() [0x108] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/StaticConstructorOnStartupUtilityReplacement.cs:54
+    at Verse.LongEventHandler.UpdateCurrentEnumeratorEvent() [0x12]
+    at Verse.LongEventHandler.LongEventsUpdate(Boolean& sceneChanged) [0x21]
+    at Verse.Root.Update() [0x39]
+    at Verse.Root_Entry.Update() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Entry.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at Waylith.UnityCompat.UnityWorld.Update(UnityFrame& frame) [0x34]
+    at Waylith.UnityCompat.UnityRuntime.Update(Single deltaTime, Single elapsedTime) [0x19]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass22_0.<Initialize>b__5() [0x65]
+    at Waylith.EngineApplication.RunFrame() [0x5F6]
+    at RimWorldWaylith.Program.Main(String[] args) [0x237]
+
+---------------------------------------
+[RavenRace] 已停用无效化学品成瘾配置：ChemicalDef=HY_Fresh，addictionHediff=HYNullAddiction，hediffClass=Verse.Hediff，来源模组=Haeyang Race。addictionHediff 必须创建 Hediff_Addiction 的子类实例。
+    at Verse.Log.Error(String text) [0x46]
+    at RavenRace.Core.Harmony.RavenChemicalAddictionDefValidator.DisableInvalidAddictions() [0xAD]
+    at RavenRace.Core.Harmony.RavenChemicalAddictionDefValidator..cctor() [0x0]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(QCallTypeHandle type) [0x0]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(QCallTypeHandle type) [0x0]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(RuntimeTypeHandle type) [0x55]
+    at ilyvion.LoadingProgress.StaticConstructorOnStartupUtilityReplacement+<CallAllAndRest>d__2.MoveNext() [0x108] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/StaticConstructorOnStartupUtilityReplacement.cs:54
+    at Verse.LongEventHandler.UpdateCurrentEnumeratorEvent() [0x12]
+    at Verse.LongEventHandler.LongEventsUpdate(Boolean& sceneChanged) [0x21]
+    at Verse.Root.Update() [0x39]
+    at Verse.Root_Entry.Update() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Entry.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at Waylith.UnityCompat.UnityWorld.Update(UnityFrame& frame) [0x34]
+    at Waylith.UnityCompat.UnityRuntime.Update(Single deltaTime, Single elapsedTime) [0x19]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass22_0.<Initialize>b__5() [0x65]
+    at Waylith.EngineApplication.RunFrame() [0x5F6]
+    at RimWorldWaylith.Program.Main(String[] args) [0x237]
+
+-------------------------------------------
+
+[AmbienceCore] NTS_Weather_WindClear is listed in both WeatherDef.ambientSounds and BiomeDef.soundsAmbient. The two managers do not know about each other, so two Sustainers stand up and the sound plays twice. List it in one of them only.
+    at Verse.Log.Error(String text) [0x46]
+    at Verse.Log.ErrorOnce(String text, Int32 key) [0x28]
+    at AmbienceCore.AmbienceSwapper.WarnOnDoubleListing() [0x20]
+    at AmbienceCore.AmbienceSwapper.Apply() [0xAA]
+    at AmbienceCore.AmbienceSwapperBootstrap..cctor() [0x0]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(QCallTypeHandle type) [0x0]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(QCallTypeHandle type) [0x0]
+    at System.Runtime.CompilerServices.RuntimeHelpers.RunClassConstructor(RuntimeTypeHandle type) [0x55]
+    at ilyvion.LoadingProgress.StaticConstructorOnStartupUtilityReplacement+<CallAllAndRest>d__2.MoveNext() [0x108] in /home/runner/work/loading-progress/loading-progress/Source/ilyvion.LoadingProgress/StaticConstructorOnStartupUtilityReplacement.cs:54
+    at Verse.LongEventHandler.UpdateCurrentEnumeratorEvent() [0x12]
+    at Verse.LongEventHandler.LongEventsUpdate(Boolean& sceneChanged) [0x21]
+    at Verse.Root.Update() [0x39]
+    at Verse.Root_Entry.Update() [0x0]
+    at .InvokeMessageMethod_Verse.Root_Entry.Update(Closure , Object ) [0xFFFFFFFF]
+    at Waylith.UnityCompat.UnityWorld.InvokeMessage(UnityComponentState component, UnityMessageType messageType) [0x2A]
+    at Waylith.UnityCompat.UnityWorld.Update(UnityFrame& frame) [0x34]
+    at Waylith.UnityCompat.UnityRuntime.Update(Single deltaTime, Single elapsedTime) [0x19]
+    at RimWorldWaylith.Bootstrap+<>c__DisplayClass22_0.<Initialize>b__5() [0x65]
+    at Waylith.EngineApplication.RunFrame() [0x5F6]
+    at RimWorldWaylith.Program.Main(String[] args) [0x237]
